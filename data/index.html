@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="row">
+        <button id="openModalBtn">Scan networks</button>
+        <span id="status">Idle</span>
+      </div>
+    </nav>
+
+    <h2>Welcome to DOT matrix</h2>
+
+    <form action="/send" method="POST">
+      Message: <input type="text" name="message" />
+      <input type="submit" value="Send" />
+    </form>
+
+    <p>Current message: {{message}}</p>
+
+    <!-- Modal -->
+    <div id="modalOverlay" class="overlay" aria-hidden="true"></div>
+    <div
+      id="modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dlgTitle"
+    >
+      <div class="sheet">
+        <div class="head">
+          <div class="title" id="dlgTitle">Available Wi-Fi Networks</div>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div id="scanState" class="muted">Idle</div>
+            <button
+              id="closeBtn"
+              class="close"
+              type="button"
+              aria-label="Close"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="body">
+          <!-- Left: list -->
+          <div class="left">
+            <div class="toolbar">
+              <input id="filter" placeholder="Filter SSID…" />
+              <button id="refreshBtn" class="linkish" type="button">
+                ↻ Refresh
+              </button>
+            </div>
+            <div id="list" class="list"></div>
+          </div>
+
+          <!-- Right: details & connect -->
+          <div class="right">
+            <div class="card">
+              <div class="label">Selected network</div>
+              <div class="value" id="selSsid">None</div>
+            </div>
+
+            <div class="card grid2">
+              <div>
+                <div class="label">Security</div>
+                <div class="value" id="selSec">—</div>
+              </div>
+              <div>
+                <div class="label">Channel</div>
+                <div class="value" id="selCh">—</div>
+              </div>
+              <div>
+                <div class="label">RSSI</div>
+                <div class="value" id="selRssi">—</div>
+              </div>
+              <div>
+                <div class="label">Signal</div>
+                <div class="bars" id="signalBars">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="label" id="pwLabel">
+                Password (required for locked networks)
+              </div>
+              <input
+                id="password"
+                type="password"
+                placeholder="Enter password"
+                style="
+                  width: 100%;
+                  margin-top: 8px;
+                  background: #0f1115;
+                  color: var(--text);
+                  border: 1px solid #2a2d36;
+                  border-radius: 10px;
+                  padding: 10px;
+                "
+              />
+              <div style="display: flex; gap: 8px; margin-top: 10px">
+                <button id="connectBtn" type="button">Connect</button>
+                <button id="forgetBtn" class="danger" type="button">
+                  Forget
+                </button>
+              </div>
+              <!-- <div class="muted" style="margin-top: 8px">
+                (Wire these to your connect/forget endpoints when ready.)
+              </div> -->
+            </div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div id="footSpinner" class="spinner" style="display: none"></div>
+            <div id="footText" class="muted">Ready.</div>
+          </div>
+          <div>
+            <button id="closeBtn2" class="close" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
