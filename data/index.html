@@ -98,7 +98,7 @@
               </div>
               <input
                 id="password"
-                type="password"
+                type="text"
                 placeholder="Enter password"
                 style="
                   width: 100%;
@@ -133,6 +133,28 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div
+      id="netBadge"
+      class="inline-flex items-center gap-2 px-2 py-1 rounded-full font-semibold text-sm"
+    >
+      <span
+        id="netDot"
+        style="
+          width: 0.6rem;
+          height: 0.6rem;
+          border-radius: 9999px;
+          background: #9ca3af;
+        "
+      ></span>
+      <span id="netText">Connecting…</span>
+    </div>
+    <div
+      id="netDetails"
+      style="margin-top: 0.5rem; color: #4b5563; font: 500 13px system-ui"
+    >
+      <span id="netIP">IP: —</span> · <span id="netRSSI">RSSI: — dBm</span>
     </div>
 
     <script src="index.js"></script>

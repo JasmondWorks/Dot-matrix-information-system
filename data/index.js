@@ -18,6 +18,36 @@ const selRssi = document.getElementById("selRssi");
 const bars = Array.from(document.querySelectorAll("#signalBars .bar"));
 const pwInput = document.getElementById("password");
 
+const dot = document.getElementById("netDot");
+const text = document.getElementById("netText");
+const ipEl = document.getElementById("netIP");
+const rsEl = document.getElementById("netRSSI");
+
+function setBadge(status) {
+  let color = "#9ca3af",
+    label = status;
+  switch (status) {
+    case "ONLINE":
+      color = "#16a34a";
+      label = "Online";
+      break;
+    case "WIFI_ONLY":
+      color = "#f59e0b";
+      label = "Wi-Fi only";
+      break;
+    case "CAPTIVE_PORTAL":
+      color = "#06b6d4";
+      label = "Captive portal";
+      break;
+    case "DISCONNECTED":
+      color = "#ef4444";
+      label = "Offline";
+      break;
+  }
+  dot.style.background = color;
+  text.textContent = label;
+}
+
 let networks = [];
 let pollTimer = null;
 let selectedIndex = -1;
@@ -299,6 +329,35 @@ function drawBars(rssi) {
     else b.classList.remove("on");
   });
 }
+
+let ws;
+function connectWS() {
+  const host = window.location.hostname || window.location.host;
+  const url = `ws://${host}:81/`; // WebSocket is on port 81
+  ws = new WebSocket(url);
+
+  ws.onopen = () => {
+    setBadge("WIFI_ONLY");
+  }; // temp until first payload arrives
+  ws.onmessage = (ev) => {
+    try {
+      const data = JSON.parse(ev.data);
+      setBadge(data.status || "DISCONNECTED");
+      ipEl.textContent = "IP: " + (data.ip || "—");
+      rsEl.textContent =
+        "RSSI: " + (typeof data.rssi === "number" ? data.rssi + " dBm" : "—");
+    } catch (_) {}
+  };
+  ws.onclose = () => {
+    setBadge("DISCONNECTED");
+    ipEl.textContent = "IP: —";
+    rsEl.textContent = "RSSI: —";
+    setTimeout(connectWS, 2000); // auto-reconnect
+  };
+  ws.onerror = () => ws.close();
+}
+
+connectWS();
 
 // Placeholder actions
 document.getElementById("connectBtn").addEventListener("click", async () => {
